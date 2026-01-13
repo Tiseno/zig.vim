@@ -20,6 +20,11 @@ setlocal suffixesadd=.zig,.zir,.zon
 let &l:define='\v(<fn>|<const>|<var>|^\s*\#\s*define)'
 let b:undo_ftplugin = 'setl isk< fo< sua< mp< def<'
 
+if exists("loaded_matchit") && !exists("b:match_skip")
+    let b:match_skip = 's:comment\|string\|zigCharacter'
+    let b:undo_ftplugin .= " | unlet! b:match_skip"
+endif
+
 if get(g:, 'zig_recommended_style', 1)
     setlocal expandtab
     setlocal tabstop=8
